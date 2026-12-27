@@ -1,0 +1,1 @@
+Two Minds: two AI models debate your task, then one writes the answer.
