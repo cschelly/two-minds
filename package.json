@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:live": "vitest run tests/live.test.ts",
     "test:e2e": "node scripts/e2e-ui.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "preview": "WORKERS_CI=1 next build && wrangler dev --port 4400"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
@@ -27,9 +28,13 @@
     "eslint-config-next": "^16.5.3",
     "playwright-core": "^1.65.2",
     "typescript": "^5",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   },
   "engines": {
     "node": ">=20.9"
+  },
+  "overrides": {
+    "ws": "^8.23.4"
   }
 }

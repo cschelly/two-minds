@@ -14,14 +14,18 @@ const csp = [
   "form-action 'self' https://formspree.io", // the Contact form posts to Formspree
 ].join("; ");
 
+// Cloudflare serves static pages and runs /api/turn from worker/index.ts, so that build
+// leaves out route.node.ts. Every other build includes it.
+const cloudflare = Boolean(process.env.WORKERS_CI);
+
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
-  output: "standalone", // for the Docker self-host option
+  pageExtensions: cloudflare ? ["tsx", "ts"] : ["node.ts", "tsx", "ts"],
+  output: cloudflare ? "export" : "standalone", // standalone is for the Docker self-host option
   poweredByHeader: false,
   // No request, fetch or browser-console logging from the framework.
   logging: false,
-  async headers() {
+  // A static export takes its headers from public/_headers instead.
+  headers: cloudflare ? undefined : async () => {
     return [
       {
         source: "/:path*",

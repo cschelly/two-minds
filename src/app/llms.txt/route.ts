@@ -1,6 +1,8 @@
 import { FAQ } from "@/lib/faq";
 import { absoluteUrl, SITE_DESCRIPTION, SITE_NAME } from "@/lib/seo";
 
+export const dynamic = "force-static";
+
 export function GET() {
   const content = `# ${SITE_NAME}
 

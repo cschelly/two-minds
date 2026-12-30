@@ -76,8 +76,9 @@ Hardening in place:
   `ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN` or `OPENAI_ORG_ID` can't redirect traffic or add
   credentials.
 - **Nothing stored at the provider by us:** OpenAI calls send `store: false`.
-- **Rate limit by IP:** 12 requests/minute (about two debates), in memory. On serverless hosts each
-  instance counts separately, so add your host's firewall rule for a hard limit.
+- **Rate limit by IP:** 12 requests/minute (about two debates), in memory, or with Cloudflare's rate limiter
+  on the Cloudflare build. On other serverless hosts each instance counts separately, so add your host's
+  firewall rule for a hard limit.
 - **Same-origin only**, a strict CSP (`connect-src 'self'`; `form-action` allows only this site and
   Formspree, for the Contact form), `Referrer-Policy: no-referrer`,
   `Cache-Control: no-store` on the API.
@@ -108,6 +109,11 @@ The app needs no database or secrets, and runs without any environment variables
 Set `NEXT_PUBLIC_REPO_URL=<your-repo-url>` in the project to show a Deploy button on the page itself.
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=REPLACE_WITH_REPO_URL)
+
+**Cloudflare Workers:** pages are static and [`worker/index.ts`](worker/index.ts) runs the proxy. Change the
+domain in `wrangler.jsonc` and `src/lib/seo.ts`, connect the repo in Cloudflare with build command
+`npm run build` and deploy command `npx wrangler deploy`. To try that build locally: `npm run preview`.
+Request logging is off in `wrangler.jsonc`; keep it off, because the key travels in a header.
 
 **Docker:**
 
